@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "de.fastboot.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"LoadingOverlayMixin",
+		"PanoramaRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

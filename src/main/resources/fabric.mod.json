@@ -1,0 +1,16 @@
+{
+	"schemaVersion": 1,
+	"id": "fastboot",
+	"version": "${version}",
+	"name": "FastBoot",
+	"description": "Verkuerzt den Minecraft-Start: ueberspringt die Mojang-Ladeanimation und das Titel-Panorama.",
+	"authors": ["Me"],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"mixins": ["fastboot.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21"
+	}
+}
