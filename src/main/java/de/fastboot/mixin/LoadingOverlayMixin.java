@@ -1,8 +1,8 @@
 package de.fastboot.mixin;
 
-import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.LoadingOverlay;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,13 +20,13 @@ public abstract class LoadingOverlayMixin {
 
 	@Shadow private long fadeInStart;
 	@Shadow private long fadeOutStart;
-	@Shadow @org.spongepowered.asm.mixin.Final private boolean fadeIn;
+	@Shadow @Final private boolean fadeIn;
 
 	@Inject(method = "render", at = @At("HEAD"))
 	private void fastboot$skipFades(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
 		// Mindest-Anzeigezeit des Logos ueberspringen: so tun, als lief das Fade-In schon lange
 		if (this.fadeIn && this.fadeInStart == -1L) {
-			this.fadeInStart = Util.getMillis() - 10_000L;
+			this.fadeInStart = 0L;
 		}
 		// Ausblenden sofort beenden, sobald der Ladevorgang fertig ist
 		if (this.fadeOutStart > -1L) {
